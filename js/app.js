@@ -1,5 +1,10 @@
 const App = {
+  _initialized: false,
+
   init() {
+    if (this._initialized) return;
+    this._initialized = true;
+
     Theme.init();
     Medications.init();
     Reminders.init();
@@ -86,4 +91,7 @@ const App = {
   }
 };
 
-document.addEventListener('DOMContentLoaded', () => App.init());
+document.addEventListener('DOMContentLoaded', () => {
+  Theme.init();
+  Auth.init();
+});
